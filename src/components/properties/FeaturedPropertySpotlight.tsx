@@ -40,7 +40,13 @@ export function FeaturedPropertySpotlight({
       <article className="bg-white border border-navy/12 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Visual / Video Stage (7 cols) */}
-          <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[440px] lg:min-h-[560px] bg-navy-deep overflow-hidden group">
+          <div
+            className={`lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] overflow-hidden group ${
+              property.imageFit === "contain"
+                ? "bg-white border-b lg:border-b-0 lg:border-r border-navy/10"
+                : "bg-navy-deep"
+            }`}
+          >
             {property.videoSrc && inlinePlaying ? (
               <div className="absolute inset-0 bg-black flex items-center justify-center">
                 <video
@@ -64,6 +70,16 @@ export function FeaturedPropertySpotlight({
                   <Expand className="w-3.5 h-3.5" />
                   <span>Expand</span>
                 </button>
+              </div>
+            ) : property.imageFit === "contain" ? (
+              <div className="relative w-full h-full min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] flex items-center justify-center p-4 sm:p-6 bg-ivory/40">
+                <Image
+                  src={property.image}
+                  alt={property.imageAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-contain object-center p-2 sm:p-4"
+                />
               </div>
             ) : (
               <>
