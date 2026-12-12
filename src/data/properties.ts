@@ -2,8 +2,8 @@
  * VERIFIED PROPERTY OPPORTUNITIES REGISTRY
  * ============================================================================
  * Only verified property opportunities supplied directly by Regal Crest Realty
- * are published here. Every listing supports high-resolution photography and
- * optional edited property video (`/videos/...`).
+ * are published here. Every listing supports high-resolution photography,
+ * official flyers, and edited property videos (`/videos/...`).
  */
 
 export type PropertyCategory =
@@ -28,6 +28,7 @@ export interface PropertyOpportunity {
   status?: string; // Include only when verified
   image: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
   videoSrc?: string;
 }
 
@@ -54,15 +55,44 @@ export const verifiedProperties: PropertyOpportunity[] = [
       "Price: ₦180 Million per plot",
       "Title: Certificate of Occupancy (C of O)",
       "Landmarks: Redemption City, Mowe Market, Item 7, Bokku, Christopher University & FRSC",
-      "Corridor: Active commercial, residential, educational, manufacturing & industrial growth zone",
     ],
     price: "₦180M per plot",
     status: "Available",
     image: "/images/land-corridor.jpg",
     imageAlt:
       "Aerial view of prime development landholding along the Lagos–Ibadan Expressway corridor",
+    imageFit: "cover",
     videoSrc:
       "/videos/Regal%20Crest%20Realty%20-%2024%20Plots%20Mowe%20Land%20Tour%20(1)-compressed.mp4",
+  },
+  {
+    id: "imedu-nla-residential-plot-redemption-city",
+    reference: "RCR-RES-002",
+    title: "Residential Plot at the Edge of Redemption City",
+    location: "Imedu Nla (Pillar 6, Old Arena Axis), Ogun State",
+    category: "Residential",
+    size: "500 SQM",
+    titleDocument: "Survey Plan · Deed of Assignment · C of O (in process)",
+    summary:
+      "One of the last remaining residential plots in a fully established residential community just behind Redemption City. Direct allocation only.",
+    fullDescription: [
+      "Located in Imedu Nla along the Pillar 6, Old Arena Axis, this 500 SQM residential plot sits within a fully established residential community immediately behind Redemption City, Ogun State.",
+      "Offered on a direct allocation basis only, supported by a Survey Plan, Deed of Assignment, and Certificate of Occupancy in process.",
+    ],
+    idealFor:
+      "Private family residence or residential build within an established community setting.",
+    highlights: [
+      "Plot Size: 500 SQM Residential Plot",
+      "Price: ₦43,000,000 per plot",
+      "Documentation: Survey Plan, Deed of Assignment & C of O in process",
+      "Allocation: Direct Allocation Only — Imedu Nla, Pillar 6, Old Arena Axis",
+    ],
+    price: "₦43M per plot",
+    status: "Available",
+    image: "/images/imedu-nla-flyer.jpg",
+    imageAlt:
+      "Regal Crest Realty official flyer for Residential Plot at the Edge of Redemption City, Imedu Nla — ₦43,000,000 per 500 SQM plot",
+    imageFit: "contain",
   },
 ];
 
