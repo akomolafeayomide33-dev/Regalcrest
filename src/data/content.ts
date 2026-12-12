@@ -17,6 +17,9 @@ export interface ApproachStage {
   subtitle: string;
   description: string;
   focusPoints: string[];
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
 }
 
 export interface PrincipleItem {
@@ -128,6 +131,10 @@ export const approachStages: ApproachStage[] = [
       "Preferred locations, property profile, and timeline",
       "Practical constraints and decision criteria",
     ],
+    image: "/images/approach-understand.jpg",
+    imageAlt:
+      "Private travertine consultation table with client dossier in warm morning sunlight",
+    imageCaption: "Client Consultation & Brief",
   },
   {
     number: "02",
@@ -140,6 +147,10 @@ export const approachStages: ApproachStage[] = [
       "Structured review of available property information",
       "Thoughtful positioning when representing a seller",
     ],
+    image: "/images/approach-identify.jpg",
+    imageAlt:
+      "Elevated golden-hour perspective overlooking a modern residential and commercial urban district",
+    imageCaption: "Market & Corridor Exploration",
   },
   {
     number: "03",
@@ -152,6 +163,10 @@ export const approachStages: ApproachStage[] = [
       "Attention to documentation and material details",
       "Commercial and practical implications of proceeding",
     ],
+    image: "/images/approach-evaluate.jpg",
+    imageAlt:
+      "Architectural site plans, floorplans, brass scale ruler, and stone sample reviewed on a travertine table",
+    imageCaption: "Site, Plan & Detail Review",
   },
   {
     number: "04",
@@ -164,6 +179,10 @@ export const approachStages: ApproachStage[] = [
       "Structured progression of transaction milestones",
       "Consistent support grounded in discretion and clarity",
     ],
+    image: "/images/approach-proceed.jpg",
+    imageAlt:
+      "Grand contemporary stone and timber architectural entrance opening onto a sunlit reflecting pool residence",
+    imageCaption: "Confident Progression & Arrival",
   },
 ];
 
