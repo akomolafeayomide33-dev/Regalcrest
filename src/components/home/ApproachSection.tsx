@@ -141,23 +141,35 @@ export function ApproachSection() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] max-h-[470px] w-full overflow-hidden border border-white/12 bg-navy-deep">
-              <Image
-                src="/images/approach-detail.jpg"
-                alt="Architectural stone and bronze structural detail representing precision and clarity"
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center opacity-90"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-navy-deep/70 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs font-sans text-white/75">
+            <div className="relative aspect-[4/5] max-h-[480px] w-full overflow-hidden border border-white/12 bg-navy-deep">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.image}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-center opacity-95"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/15 to-transparent"
+                    aria-hidden="true"
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="absolute bottom-6 left-6 right-6 z-10 flex items-center justify-between gap-4 text-xs font-sans text-white/85">
                 <span className="uppercase tracking-[0.18em]">
-                  Structured Process
+                  {current.imageCaption}
                 </span>
-                <span className="text-gold">
+                <span className="text-gold shrink-0">
                   {current.number} / 0{approachStages.length}
                 </span>
               </div>
