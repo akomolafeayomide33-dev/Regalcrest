@@ -28,8 +28,7 @@ export interface PropertyOpportunity {
   status?: string; // Include only when verified
   image: string;
   imageAlt: string;
-  videoSrc?: string; // e.g. "/videos/lagos-ibadan-4-acres.mp4" once video file is in public/videos/
-}
+  videoSrc?: videoSrc: "/videos/Regal%20Crest%20Realty%20-%2024%20Plots%20Mowe%20Land%20Tour%20(1)-compressed.mp4",
 
 export const verifiedProperties: PropertyOpportunity[] = [
   {
