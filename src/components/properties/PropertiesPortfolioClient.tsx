@@ -119,99 +119,125 @@ export function PropertiesPortfolioClient() {
               </div>
             </div>
           ) : filteredVerified.length > 1 ? (
-            /* Multiple Verified Listings — Editorial Grid with Video Support */
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredVerified.map((property) => (
-                <article
-                  key={property.id}
-                  className="group bg-white border border-navy/10 flex flex-col"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ivory-warm">
-                    <Image
-                      src={property.image}
-                      alt={property.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    {property.status && (
-                      <span className="absolute top-4 left-4 bg-navy text-white text-[0.68rem] font-sans uppercase tracking-[0.16em] px-3 py-1.5">
-                        {property.status}
-                      </span>
-                    )}
-                    {property.videoSrc && (
-                      <button
-                        type="button"
-                        onClick={() => setActiveVideoProperty(property)}
-                        aria-label={`Play property video for ${property.title}`}
-                        className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-navy/90 text-white px-3.5 py-2 text-[0.68rem] font-sans font-semibold uppercase tracking-[0.16em] border border-gold/60 hover:bg-gold hover:text-navy-deep transition-colors cursor-pointer"
-                      >
-                        <Play className="w-3 h-3 fill-current" />
-                        <span>Video Tour</span>
-                      </button>
-                    )}
-                  </div>
+            /* Multiple Verified Listings — Editorial Grid with Video & Full Flyer Support */
+            <div
+              className={`mt-12 grid gap-8 ${
+                filteredVerified.length === 2
+                  ? "grid-cols-1 lg:grid-cols-2"
+                  : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+              }`}
+            >
+              {filteredVerified.map((property) => {
+                const isFlyer = property.imageFit === "contain";
 
-                  <div className="p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-[0.72rem] font-sans uppercase tracking-[0.15em] text-gold-dark">
-                        <span>{property.category}</span>
-                        <span className="text-slate">{property.reference}</span>
-                      </div>
-                      <h2 className="mt-2 font-serif text-2xl text-navy">
-                        {property.title}
-                      </h2>
-                      <p className="mt-1 font-sans text-xs uppercase tracking-[0.12em] text-slate">
-                        {property.location}
-                      </p>
+                return (
+                  <article
+                    key={property.id}
+                    className="group bg-white border border-navy/10 flex flex-col"
+                  >
+                    <div
+                      className={`relative aspect-[3/2] overflow-hidden ${
+                        isFlyer
+                          ? "bg-white border-b border-navy/8"
+                          : "bg-ivory-warm"
+                      }`}
+                    >
+                      <Image
+                        src={property.image}
+                        alt={property.imageAlt}
+                        fill
+                        sizes={
+                          filteredVerified.length === 2
+                            ? "(max-width: 1024px) 100vw, 50vw"
+                            : "(max-width: 768px) 100vw, 33vw"
+                        }
+                        className={
+                          isFlyer
+                            ? "object-contain object-center"
+                            : "object-cover transition-transform duration-700 group-hover:scale-105"
+                        }
+                      />
+                      {property.status && !isFlyer && (
+                        <span className="absolute top-4 left-4 bg-navy text-white text-[0.68rem] font-sans uppercase tracking-[0.16em] px-3 py-1.5">
+                          {property.status}
+                        </span>
+                      )}
+                      {property.videoSrc && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveVideoProperty(property)}
+                          aria-label={`Play property video for ${property.title}`}
+                          className="absolute bottom-4 right-4 inline-flex items-center gap-2 bg-navy/90 text-white px-4 py-2 text-[0.7rem] font-sans font-semibold uppercase tracking-[0.16em] border border-gold/60 hover:bg-gold hover:text-navy-deep transition-colors cursor-pointer"
+                        >
+                          <Play className="w-3.5 h-3.5 fill-current" />
+                          <span>Video Tour</span>
+                        </button>
+                      )}
+                    </div>
 
-                      {(property.size || property.titleDocument) && (
-                        <div className="mt-3.5 flex flex-wrap gap-2">
-                          {property.size && (
-                            <span className="bg-ivory px-2.5 py-1 text-[0.7rem] font-sans font-medium text-navy">
-                              {property.size}
-                            </span>
-                          )}
-                          {property.titleDocument && (
-                            <span className="bg-ivory px-2.5 py-1 text-[0.7rem] font-sans font-medium text-navy">
-                              {property.titleDocument}
-                            </span>
-                          )}
+                    <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-[0.72rem] font-sans uppercase tracking-[0.15em] text-gold-dark">
+                          <span>{property.category}</span>
+                          <span className="text-slate">
+                            {property.reference}
+                          </span>
                         </div>
-                      )}
+                        <h2 className="mt-2 font-serif text-2xl sm:text-[1.75rem] leading-snug text-navy">
+                          {property.title}
+                        </h2>
+                        <p className="mt-1.5 font-sans text-xs uppercase tracking-[0.12em] text-slate">
+                          {property.location}
+                        </p>
 
-                      <p className="mt-4 font-sans text-sm leading-relaxed text-charcoal/80">
-                        {property.summary}
-                      </p>
-
-                      {property.highlights.length > 0 && (
-                        <ul className="mt-5 pt-4 border-t border-navy/10 space-y-1.5 text-xs font-sans text-slate">
-                          {property.highlights.map((item) => (
-                            <li key={item}>&middot; {item}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-
-                    <div className="mt-6 pt-5 border-t border-navy/10 flex items-center justify-between">
-                      <span className="font-serif text-lg font-medium text-navy">
-                        {property.price || "Upon Direct Enquiry"}
-                      </span>
-                      <a
-                        href={buildWhatsAppUrl(
-                          `Hello Regal Crest Realty, I would like to enquire about ${property.title} (Ref: ${property.reference}).`
+                        {(property.size || property.titleDocument) && (
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {property.size && (
+                              <span className="bg-ivory px-2.5 py-1 text-[0.7rem] font-sans font-medium text-navy">
+                                {property.size}
+                              </span>
+                            )}
+                            {property.titleDocument && (
+                              <span className="bg-ivory px-2.5 py-1 text-[0.7rem] font-sans font-medium text-navy">
+                                {property.titleDocument}
+                              </span>
+                            )}
+                          </div>
                         )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:text-gold-dark transition-colors"
-                      >
-                        <span>Enquire</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+
+                        <p className="mt-4 font-sans text-sm leading-relaxed text-charcoal/80">
+                          {property.summary}
+                        </p>
+
+                        {property.highlights.length > 0 && (
+                          <ul className="mt-5 pt-4 border-t border-navy/10 space-y-1.5 text-xs font-sans text-slate">
+                            {property.highlights.map((item) => (
+                              <li key={item}>&middot; {item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      <div className="mt-6 pt-5 border-t border-navy/10 flex items-center justify-between">
+                        <span className="font-serif text-xl sm:text-2xl font-medium text-navy">
+                          {property.price || "Upon Direct Enquiry"}
+                        </span>
+                        <a
+                          href={buildWhatsAppUrl(
+                            `Hello Regal Crest Realty, I would like to enquire about ${property.title} (Ref: ${property.reference}).`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-navy hover:text-gold-dark transition-colors"
+                        >
+                          <span>Enquire</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="mt-14 bg-white border border-navy/12 p-10 sm:p-14 text-center max-w-2xl mx-auto">
