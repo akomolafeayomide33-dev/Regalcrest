@@ -91,7 +91,7 @@ export const siteConfig: SiteConfig = {
     telephone: "+234 814 109 4272",
     telephoneDisplayPlaceholder: "Telephone — Pending Confirmation",
 
-    email: "", // TODO: Insert verified email address once confirmed
+    email: "officialregalcrestrealty@gmail.com",
     emailDisplayPlaceholder: "Email Address — Pending Confirmation",
 
     officeAddress: "", // TODO: Insert verified office address once confirmed
