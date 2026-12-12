@@ -28,7 +28,8 @@ export interface PropertyOpportunity {
   status?: string; // Include only when verified
   image: string;
   imageAlt: string;
-  videoSrc?: videoSrc: "/videos/Regal%20Crest%20Realty%20-%2024%20Plots%20Mowe%20Land%20Tour%20(1)-compressed.mp4",
+  videoSrc?: string;
+}
 
 export const verifiedProperties: PropertyOpportunity[] = [
   {
@@ -60,7 +61,8 @@ export const verifiedProperties: PropertyOpportunity[] = [
     image: "/images/land-corridor.jpg",
     imageAlt:
       "Aerial view of prime development landholding along the Lagos–Ibadan Expressway corridor",
-    videoSrc: "/videos/Regal%20Crest%20Realty%20-%2024%20Plots%20Mowe%20Land%20Tour.mp4",
+    videoSrc:
+      "/videos/Regal%20Crest%20Realty%20-%2024%20Plots%20Mowe%20Land%20Tour%20(1)-compressed.mp4",
   },
 ];
 
